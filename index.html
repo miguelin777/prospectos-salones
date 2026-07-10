@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prospectos · Salones de eventos del Bajío</title>
+  <meta name="description" content="Panel de prospección de salones, haciendas y jardines de eventos del Bajío — contacto directo por WhatsApp, redes y Maps.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f2519'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='34' font-weight='700' fill='%23c08466' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{
+      --bg:#1a140d; --bg2:#221a11; --card:#251c12; --card2:#2e2416;
+      --line:#3d3020; --line2:#4e3d28;
+      --txt:#f6ecdb; --muted:#c3b192; --muted2:#8f7d5f;
+      --accent:#c08466; --accent-d:#a86a4a;
+      --wa:#25d366; --fb:#1877f2; --ig:#e1306c; --maps:#ea4335; --web:#f59e0b;
+      --ok:#78b24a; --warn:#e0a44a;
+      --r:16px; --r2:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+      background:radial-gradient(1200px 600px at 80% -10%, #2c2013 0%, var(--bg) 55%) fixed, var(--bg);
+      color:var(--txt); -webkit-font-smoothing:antialiased; line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+    header{position:sticky;top:0;z-index:20;background:rgba(26,20,13,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .head-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .dot{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#d8a98c);display:grid;place-items:center;font-weight:800;color:#2f2519;font-family:Georgia,serif}
+    .brand h1{font-size:1.15rem;margin:0;letter-spacing:.2px}
+    .brand p{margin:0;font-size:.78rem;color:var(--muted)}
+    .counts{display:flex;gap:10px;flex-wrap:wrap}
+    .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.8rem;color:var(--muted);white-space:nowrap}
+    .chip b{color:var(--txt)}
+    .chip.-ok b{color:var(--ok)}
+
+    .pitch{margin:18px 0 6px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+    .pitch label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:8px;letter-spacing:.3px;text-transform:uppercase}
+    .pitch textarea{width:100%;min-height:64px;resize:vertical;background:#150f09;border:1px solid var(--line2);border-radius:var(--r2);color:var(--txt);padding:11px 13px;font:inherit;font-size:.92rem}
+    .pitch .hint{font-size:.76rem;color:var(--muted);margin-top:7px}
+    .pitch .hint code{background:#150f09;border:1px solid var(--line2);border-radius:6px;padding:1px 6px;color:var(--accent)}
+
+    .controls{position:sticky;top:71px;z-index:15;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 0;background:linear-gradient(180deg,var(--bg) 60%,transparent)}
+    .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+    .seg button{border:0;background:transparent;color:var(--muted);padding:8px 15px;border-radius:999px;font:inherit;font-size:.86rem;cursor:pointer;transition:.15s}
+    .seg button.on{background:var(--accent);color:#2f2519;font-weight:700}
+    select,.search input{background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--txt);padding:9px 14px;font:inherit;font-size:.86rem}
+    .search{position:relative;flex:1;min-width:200px}
+    .search input{width:100%;padding-left:38px}
+    .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.5}
+    .togg{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.84rem;color:var(--muted);cursor:pointer;user-select:none}
+    .togg input{accent-color:var(--accent)}
+    .togg.on{border-color:var(--accent);color:var(--txt)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding:8px 0 60px}
+    .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px;transition:.18s;position:relative;overflow:hidden}
+    .card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
+    .card .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .card h3{margin:0;font-size:1.06rem;line-height:1.25}
+    .badge{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:4px 9px;border-radius:999px;white-space:nowrap}
+    .badge.-hacienda{background:rgba(192,132,102,.16);color:#e0b49a;border:1px solid rgba(192,132,102,.4)}
+    .badge.-jardin{background:rgba(120,178,74,.15);color:#a9d17e;border:1px solid rgba(120,178,74,.35)}
+    .badge.-salon{background:rgba(224,164,74,.15);color:#f0c98a;border:1px solid rgba(224,164,74,.35)}
+    .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.83rem;color:var(--muted)}
+    .meta span{display:inline-flex;align-items:center;gap:5px}
+    .tags{display:flex;gap:7px;flex-wrap:wrap}
+    .tag{font-size:.72rem;padding:3px 9px;border-radius:7px;border:1px solid var(--line2)}
+    .tag.-noweb{background:rgba(224,164,74,.14);color:#f0c98a;border-color:rgba(224,164,74,.4)}
+    .tag.-seg{background:rgba(192,132,102,.14);color:#e0b49a;border-color:rgba(192,132,102,.4)}
+    .tag.-web{background:rgba(120,178,74,.12);color:#a9d17e;border-color:rgba(120,178,74,.32)}
+    .tag.-rating{color:var(--muted)}
+    .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+    .btn{flex:1 1 auto;min-width:96px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 12px;border-radius:11px;font-size:.85rem;font-weight:600;border:1px solid transparent;cursor:pointer;transition:.15s}
+    .btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+    .btn.-wa{background:var(--wa);color:#04210f}
+    .btn.-fb{background:rgba(24,119,242,.14);color:#7fb0ff;border-color:rgba(24,119,242,.4)}
+    .btn.-ig{background:rgba(225,48,108,.14);color:#f9a8d4;border-color:rgba(225,48,108,.4)}
+    .btn.-maps{background:rgba(234,67,53,.13);color:#fca5a5;border-color:rgba(234,67,53,.4)}
+    .btn.-web{background:rgba(245,158,11,.14);color:#fcd34d;border-color:rgba(245,158,11,.4)}
+    .btn.-tel{background:var(--card);color:var(--muted);border-color:var(--line2)}
+    .card .src{font-size:.72rem;color:var(--muted2)}
+    .card .src a{color:var(--accent);opacity:.85}
+
+    .card.-done{opacity:.5}
+    .card.-done:hover{opacity:.85}
+    .tag.-done{background:rgba(200,180,150,.16);color:#e6d7be;border-color:rgba(200,180,150,.42)}
+    .btn.-mark{flex:1 1 100%;background:var(--card);color:var(--muted);border-color:var(--line2)}
+    .card.-done .btn.-mark{background:rgba(120,178,74,.16);color:#a9d17e;border-color:rgba(120,178,74,.42)}
+    .empty{grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--muted)}
+    footer{border-top:1px solid var(--line);padding:24px 0 50px;color:var(--muted);font-size:.82rem}
+    footer b{color:var(--txt)}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#2f2519;border:1px solid var(--accent);color:var(--txt);padding:11px 18px;border-radius:12px;opacity:0;transition:.25s;z-index:50;font-size:.88rem}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media(max-width:560px){ .grid{grid-template-columns:1fr} .controls{top:64px} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-in">
+      <div class="brand">
+        <div class="dot">S</div>
+        <div>
+          <h1>Prospectos · Salones de eventos</h1>
+          <p>Haciendas, jardines y salones que pueden estrenar sitio web contigo</p>
+        </div>
+      </div>
+      <div class="counts" id="counts"></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="pitch">
+      <label for="pitch">Tu mensaje de WhatsApp (se envía al picar el botón verde)</label>
+      <textarea id="pitch"></textarea>
+      <div class="hint">Usa <code>{nombre}</code> y se reemplaza por el nombre de cada salón. Se guarda solo en tu navegador.</div>
+    </div>
+
+    <div class="controls">
+      <div class="seg" id="segTipo">
+        <button data-t="todos" class="on">Todos</button>
+        <button data-t="hacienda">Haciendas</button>
+        <button data-t="jardin">Jardines</button>
+        <button data-t="salon">Salones</button>
+      </div>
+      <select id="ciudad"><option value="">Todas las ciudades</option></select>
+      <label class="togg" id="noWebT"><input type="checkbox" id="noWeb"> Sin sitio web</label>
+      <label class="togg" id="waT"><input type="checkbox" id="conWa"> Con WhatsApp</label>
+      <label class="togg" id="fbT"><input type="checkbox" id="conFb"> Con Facebook</label>
+      <label class="togg" id="igT"><input type="checkbox" id="conIg"> Con Instagram</label>
+      <label class="togg" id="hideT"><input type="checkbox" id="hideDone"> Ocultar listos</label>
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input id="q" type="search" placeholder="Buscar por nombre o ciudad…">
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <footer class="wrap">
+    <p><b>Nota:</b> datos recopilados de fuentes públicas (Google Maps, Facebook, Instagram, sitios de los negocios). Verifica el contacto antes de escribir; algunos datos pueden cambiar. Herramienta de uso comercial propio.</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script>
+  (function(){
+    var DATA = (window.PROSPECTOS || []).slice();
+    var DEFAULT_PITCH = "Hola, buen día 👋 Le escribo de [TU ESTUDIO]. Vi a {nombre} y me encantaría mostrarle, sin costo ni compromiso, un sitio web moderno para que las parejas y familias vean sus espacios, precios y disponibilidad, y le lleguen más eventos. ¿Le comparto un ejemplo real?";
+    var pitchEl = document.getElementById('pitch');
+    pitchEl.value = localStorage.getItem('ps_pitch') || DEFAULT_PITCH;
+    pitchEl.addEventListener('input', function(){ localStorage.setItem('ps_pitch', pitchEl.value); });
+
+    var state = { tipo:'todos', ciudad:'', q:'', noWeb:false, conWa:false, conFb:false, conIg:false, hideDone:false };
+    function norm2(s){ return (s||'').toString().toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,''); }
+    function keyOf(p){ return norm2(p.nombre)+'|'+norm2(p.ciudad); }
+    var done = new Set(JSON.parse(localStorage.getItem('ps_done')||'[]'));
+    function saveDone(){ localStorage.setItem('ps_done', JSON.stringify(Array.from(done))); }
+
+    var ciudades = Array.from(new Set(DATA.map(function(p){return p.ciudad;}).filter(Boolean))).sort();
+    var sel = document.getElementById('ciudad');
+    ciudades.forEach(function(c){ var o=document.createElement('option'); o.value=c; o.textContent=c; sel.appendChild(o); });
+
+    function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];}); }
+    function telHref(t){ return 'tel:'+String(t).replace(/[^0-9+]/g,''); }
+    function waHref(p){
+      var base = p.whatsapp || '';
+      if(!base && p.telefono){ var d=String(p.telefono).replace(/\D/g,''); if(d.length>=10){ base='https://wa.me/52'+d.slice(-10); } }
+      if(!base) return null;
+      if(base.indexOf('http')!==0){ var d2=base.replace(/\D/g,''); base='https://wa.me/'+(d2.length===10?'52'+d2:d2); }
+      var msg = (pitchEl.value||DEFAULT_PITCH).replace(/\{nombre\}/g, p.nombre||'');
+      return base + (base.indexOf('?')>-1?'&':'?') + 'text=' + encodeURIComponent(msg);
+    }
+    function igHref(v){ if(!v) return null; if(v.indexOf('http')===0) return v; return 'https://instagram.com/'+String(v).replace(/^@/,''); }
+    var TIPO_LABEL = { hacienda:'Hacienda', jardin:'Jardín', salon:'Salón' };
+
+    var ICON = {
+      wa:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15l-1.4 5 5.1-1.3A10 10 0 1012 2zm5.8 14.2c-.2.7-1.2 1.3-1.7 1.4-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.5c-.1.2-.3.3-.1.6.1.3.7 1.1 1.4 1.8.9.8 1.7 1 2 1.2.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>',
+      fb:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.5V12h2.7l-.4 2.9h-2.3v7A10 10 0 0022 12z"/></svg>',
+      ig:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+      maps:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>',
+      web:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>',
+      tel:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11 11 0 003.5.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.6 3.5 1 1 0 01-.3 1z"/></svg>'
+    };
+
+    function card(p){
+      var tipo = p.tipo||'salon';
+      var _k=keyOf(p), _d=done.has(_k);
+      var tags='';
+      if(p.rating) tags+='<span class="tag -rating">★ '+esc(p.rating)+'</span>';
+      if(p.seguidores) tags+='<span class="tag -seg">👥 '+Number(p.seguidores).toLocaleString('es-MX')+'</span>';
+      tags += p.web ? '<span class="tag -web">Tiene web</span>' : '<span class="tag -noweb">Sin sitio web</span>';
+      if(_d) tags = '<span class="tag -done">✓ Listo</span>' + tags;
+      var btns='';
+      var wa=waHref(p);
+      if(wa) btns+='<a class="btn -wa" target="_blank" rel="noopener" href="'+esc(wa)+'">'+ICON.wa+'WhatsApp</a>';
+      if(p.facebook) btns+='<a class="btn -fb" target="_blank" rel="noopener" href="'+esc(p.facebook)+'">'+ICON.fb+'Facebook</a>';
+      var ig=igHref(p.instagram);
+      if(ig) btns+='<a class="btn -ig" target="_blank" rel="noopener" href="'+esc(ig)+'">'+ICON.ig+'Instagram</a>';
+      if(p.maps) btns+='<a class="btn -maps" target="_blank" rel="noopener" href="'+esc(p.maps)+'">'+ICON.maps+'Maps</a>';
+      if(p.web) btns+='<a class="btn -web" target="_blank" rel="noopener" href="'+esc(p.web)+'">'+ICON.web+'Su web</a>';
+      if(!wa && p.telefono) btns+='<a class="btn -tel" href="'+esc(telHref(p.telefono))+'">'+ICON.tel+esc(p.telefono)+'</a>';
+      var loc = [p.ciudad, p.direccion].filter(Boolean).map(esc).join(' · ');
+      btns += '<button type="button" class="btn -mark" data-mark="'+esc(_k)+'">'+(_d?'✓ Listo · deshacer':'✓ Marcar como listo')+'</button>';
+      return '<div class="card'+(_d?' -done':'')+'" data-k="'+esc(_k)+'">'+
+        '<div class="top"><h3>'+esc(p.nombre)+'</h3><span class="badge -'+esc(tipo)+'">'+esc(TIPO_LABEL[tipo]||'Salón')+'</span></div>'+
+        (loc?'<div class="meta"><span>'+ICON.maps+' '+loc+'</span></div>':'')+
+        '<div class="tags">'+tags+'</div>'+
+        '<div class="btns">'+(btns||'<span class="src">Sin contacto directo — revisa la fuente</span>')+'</div>'+
+        (p.fuente?'<div class="src"><a target="_blank" rel="noopener" href="'+esc(p.fuente)+'">ver fuente ↗</a></div>':'')+
+      '</div>';
+    }
+
+    function apply(){
+      var q=state.q.toLowerCase();
+      var list=DATA.filter(function(p){
+        if(state.tipo!=='todos' && p.tipo!==state.tipo) return false;
+        if(state.ciudad && p.ciudad!==state.ciudad) return false;
+        if(state.noWeb && p.web) return false;
+        if(state.conWa && !(p.whatsapp||p.telefono)) return false;
+        if(state.conFb && !p.facebook) return false;
+        if(state.conIg && !p.instagram) return false;
+        if(state.hideDone && done.has(keyOf(p))) return false;
+        if(q){ var hay=((p.nombre||'')+' '+(p.ciudad||'')).toLowerCase(); if(hay.indexOf(q)<0) return false; }
+        return true;
+      });
+      var g=document.getElementById('grid');
+      g.innerHTML = list.length ? list.map(card).join('') : '<div class="empty">Sin resultados con esos filtros.</div>';
+      renderCounts(list.length);
+    }
+    function renderCounts(shown){
+      var h=DATA.filter(function(p){return p.tipo==='hacienda';}).length;
+      var j=DATA.filter(function(p){return p.tipo==='jardin';}).length;
+      var s=DATA.filter(function(p){return p.tipo==='salon';}).length;
+      var noweb=DATA.filter(function(p){return !p.web;}).length;
+      document.getElementById('counts').innerHTML =
+        '<span class="chip"><b>'+DATA.length+'</b> prospectos</span>'+
+        '<span class="chip"><b>'+h+'</b> haciendas</span>'+
+        '<span class="chip"><b>'+j+'</b> jardines</span>'+
+        '<span class="chip"><b>'+s+'</b> salones</span>'+
+        '<span class="chip -ok"><b>'+noweb+'</b> sin web</span>'+
+        '<span class="chip">✓ <b>'+DATA.filter(function(p){return done.has(keyOf(p));}).length+'</b> listos</span>'+
+        '<span class="chip">Mostrando <b>'+shown+'</b></span>';
+    }
+
+    document.getElementById('segTipo').addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      this.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on'); state.tipo=b.dataset.t; apply();
+    });
+    sel.addEventListener('change',function(){ state.ciudad=this.value; apply(); });
+    document.getElementById('q').addEventListener('input',function(){ state.q=this.value; apply(); });
+    document.getElementById('noWeb').addEventListener('change',function(){ state.noWeb=this.checked; document.getElementById('noWebT').classList.toggle('on',this.checked); apply(); });
+    document.getElementById('conWa').addEventListener('change',function(){ state.conWa=this.checked; document.getElementById('waT').classList.toggle('on',this.checked); apply(); });
+    document.getElementById('conFb').addEventListener('change',function(){ state.conFb=this.checked; document.getElementById('fbT').classList.toggle('on',this.checked); apply(); });
+    document.getElementById('conIg').addEventListener('change',function(){ state.conIg=this.checked; document.getElementById('igT').classList.toggle('on',this.checked); apply(); });
+    document.getElementById('hideDone').addEventListener('change',function(){ state.hideDone=this.checked; document.getElementById('hideT').classList.toggle('on',this.checked); apply(); });
+    document.getElementById('grid').addEventListener('click',function(e){ var b=e.target.closest('[data-mark]'); if(!b) return; e.preventDefault(); var k=b.getAttribute('data-mark'); if(done.has(k)) done.delete(k); else done.add(k); saveDone(); apply(); });
+
+    apply();
+  })();
+  </script>
+</body>
+</html>
